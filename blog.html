@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/media-queries.css">
+    <link rel="stylesheet" href="/css/font/flaticon.css">
+    <title>Optimización de Rendimiento - Mi Blog</title>
+</head>
+<body>
+    <header>
+        <section class="header-icons-container">
+            <div class="icons">
+                <a href="/"><span class="flaticon-002-whatsapp"></span></a>
+                <a href="/"><span class="flaticon-011-instagram"></span></a>
+                <a href="/"><span class="flaticon-010-linkedin"></span></a>
+            </div>
+        </section>
+        <nav>
+            <section class="nav-logo-container">
+                <a href="/"> <img src="/assets/imagenes/Black & White.png" alt="Logo de mi blog"></a>
+            </section>
+            <section class="profile-link">
+                <a href="perfil.html">Sobre mí</a>
+            </section>  
+        </nav>
+    </header>
+
+    <main>
+        <section class="grid-container blogpost-img-container">
+            <img src="assets/imagenes/post-1.png" alt="">
+        </section>
+        <section class="blogpost-main-container">
+            <div class="grid-container">
+                <h3>Optimización de Rendimiento</h3>
+                <article>
+                    <h1>Técnicas Avanzadas para Web Apps Ultrarrápidas</h1>
+                    
+                    <p>En el mundo del desarrollo web moderno, la velocidad no es solo una ventaja competitiva, es una necesidad fundamental. Los usuarios esperan que las aplicaciones web carguen en menos de 3 segundos, y cada 100ms de retraso puede resultar en una pérdida significativa de conversiones. La optimización de rendimiento frontend ha evolucionado más allá de las técnicas básicas de compresión y minificación, adentrándose en estrategias sofisticadas que pueden transformar completamente la experiencia del usuario.</p>
+                    
+                    <p>Las Core Web Vitals de Google han redefinido cómo medimos el rendimiento web. Largest Contentful Paint (LCP), First Input Delay (FID), y Cumulative Layout Shift (CLS) son ahora métricas cruciales que afectan directamente el SEO y la experiencia del usuario. Para optimizar LCP, implementamos técnicas como resource hints (preload, prefetch, preconnect), optimización de imágenes con formatos modernos como WebP y AVIF, y lazy loading inteligente que carga contenido justo cuando el usuario lo necesita.</p>
+                    
+                    <p>El code splitting y tree shaking se han vuelto fundamentales en aplicaciones JavaScript modernas. Utilizando herramientas como Webpack o Vite, podemos dividir nuestro código en chunks más pequeños que se cargan bajo demanda, reduciendo significativamente el bundle inicial. Los Service Workers nos permiten implementar estrategias de caching avanzadas, precarga de recursos críticos, y funcionalidades offline que mejoran la percepción de rendimiento. Además, técnicas como el streaming de componentes en React 18 o el renderizado incremental permiten mostrar contenido parcial mientras el resto se procesa en background, creando una experiencia de carga más fluida y percibida como más rápida.</p>
+                </article>
+            </div>
+        </section>
+        <section class="contact-main-container">
+            <div>
+                <img src="assets/imagenes/013-newsletter.png" alt="">
+                <div class="contact-left">
+                    <a href="">Contacto</a>
+                    <p>¿Tienes preguntas sobre optimización de rendimiento? Contáctame para discutir estrategias específicas para tu proyecto.</p>
+                </div>
+            </div>
+            <div>
+                <img src="assets/imagenes/006-like.png" alt="">
+                <div class="contact-right">
+                    <a href="">Escribe</a>
+                    <p>Comparte tus experiencias y técnicas de optimización. La comunidad aprende de casos reales y desafíos únicos.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <footer>
+        <p>© Mi Blog Frontend. Optimizando la web para crear experiencias excepcionales.</p>
+    </footer>
+
+</body>
+</html>

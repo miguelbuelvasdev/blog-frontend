@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/media-queries.css">
+    <link rel="stylesheet" href="css/font/flaticon.css">
+    <title>Mi Blog - Artículos Frontend</title>
+</head>
+<body>
+    <header>
+        <section class="header-icons-container">
+            <div class="icons">
+                <a href="/"><span class="flaticon-002-whatsapp"></span></a>
+                <a href="/"><span class="flaticon-011-instagram"></span></a>
+                <a href="/"><span class="flaticon-010-linkedin"></span></a>
+            </div>
+        </section>
+        <nav>
+            <section class="nav-logo-container">
+                <a href="index.html"> <img src="assets/imagenes/Black & White.png" alt="Logo de mi blog"></a>
+            </section>
+            <section class="profile-link">
+                <a href="perfil.html">Sobre mí</a>
+            </section>  
+        </nav>
+    </header>
+
+    <main class="blogs-main">
+        <section class="blogs-news-container">
+            <div class="grid-container blogs-main-new">
+                <h1>Explorando el Desarrollo Frontend: Un Viaje a la Interfaz del Usuario Digital</h1>
+                <div class="blogs-news-img-container">
+                    <img src="assets/imagenes/frontend.jpg" alt="imagen del titulo">
+                </div>
+
+                <div class="blogs-news-info-container">
+                    <h2>¿Qué es el Desarrollo Frontend?</h2>
+                    <p>El desarrollo frontend es mucho más que escribir código HTML, CSS y JavaScript. Es el arte de crear experiencias digitales que conecten con los usuarios de manera intuitiva y efectiva. En este espacio donde la tecnología se encuentra con el diseño, los desarrolladores frontend actúan como arquitectos de la experiencia digital.</p>
+                    <a href="frontend.html" class="blogs-button">Leer más</a>
+                </div>
+            </div>
+        </section>
+        
+        <section class="blogs-posts-container">
+            <div class="grid-container">
+                <h3>Últimos blogposts</h3>
+                
+                <!-- Barra de búsqueda - usando estilos existentes -->
+                <div class="search-filter-container">
+                    <div class="search-container">
+                        <input type="text" 
+                               class="search-input" 
+                               placeholder="Buscar artículos por título, descripción o tags..."
+                               id="search-input">
+                    </div>
+
+                    <!-- Filtros por categoría -->
+                    <div class="filter-container">
+                        <button class="filter-btn active" onclick="filterByCategory('all')">Todos</button>
+                        <button class="filter-btn" onclick="filterByCategory('Performance')">Performance</button>
+                        <button class="filter-btn" onclick="filterByCategory('Trends')">Tendencias</button>
+                        <button class="filter-btn" onclick="filterByCategory('Best Practices')">Mejores Prácticas</button>
+                        <button class="filter-btn" onclick="filterByCategory('Tools')">Herramientas</button>
+                        <button class="filter-btn" onclick="filterByCategory('Responsive Design')">Responsive</button>
+                        <button class="filter-btn" onclick="filterByCategory('Sustainability')">Sostenibilidad</button>
+                    </div>
+                </div>
+                
+                <!-- Aquí se inyectarán los posts dinámicamente usando tus clases CSS -->
+                <div id="posts-container">
+                    <!-- Las cards se generarán aquí con JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Modal para mostrar el contenido completo del artículo -->
+        <div id="article-modal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <div id="modal-body">
+                    <!-- El contenido del artículo se cargará aquí -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>©Mi Blog Frontend. Compartiendo conocimiento para construir un web mejor, más accesible y sostenible.</p>
+    </footer>
+
+    <script>
+        // Base de datos de artículos
+        const articles = [
+            {
+                id: 1,
+                title: "Optimización de Rendimiento",
+                subtitle: "Técnicas Avanzadas para Web Apps Ultrarrápidas",
+                description: "Descubre cómo implementar Core Web Vitals, lazy loading inteligente, code splitting y Service Workers para crear aplicaciones web que carguen en milisegundos.",
+                image: "assets/imagenes/post-1.png",
+                category: "Performance",
+                readTime: "8 min",
+                tags: ["Performance", "Core Web Vitals", "Lazy Loading", "Service Workers"],
+                content: `
+                    <h1>Optimización de Rendimiento: Técnicas Avanzadas para Web Apps Ultrarrápidas</h1>
+                    <img src="assets/imagenes/post-1.png" alt="Optimización de Rendimiento" style="width: 100%; margin: 20px 0;">
+                    
+                    <p>En el mundo del desarrollo web moderno, la velocidad no es solo una ventaja competitiva, es una necesidad fundamental. Los usuarios esperan que las aplicaciones web carguen en menos de 3 segundos, y cada 100ms de retraso puede resultar en una pérdida significativa de conversiones.</p>
+                    
+                    <h3>Core Web Vitals: Las Métricas Que Importan</h3>
+                    <p>Las Core Web Vitals de Google han redefinido cómo medimos el rendimiento web:</p>
+                    <ul>
+                        <li><strong>Largest Contentful Paint (LCP):</strong> Mide cuándo se renderiza el elemento más grande visible</li>
+                        <li><strong>First Input Delay (FID):</strong> Tiempo entre la primera interacción y la respuesta</li>
+                        <li><strong>Cumulative Layout Shift (CLS):</strong> Estabilidad visual durante la carga</li>
+                    </ul>
+                    
+                    <h3>Técnicas Avanzadas de Optimización</h3>
+                    <p>Para lograr un rendimiento excepcional, implementamos:</p>
+                    <ul>
+                        <li><strong>Resource Hints:</strong> preload, prefetch, preconnect para optimizar la carga de recursos críticos</li>
+                        <li><strong>Lazy Loading Inteligente:</strong> Cargar contenido justo cuando el usuario lo necesita</li>
+                        <li><strong>Code Splitting:</strong> Dividir el código en chunks más pequeños que se cargan bajo demanda</li>
+                        <li><strong>Service Workers:</strong> Estrategias de caching avanzadas y funcionalidades offline</li>
+                        <li><strong>Tree Shaking:</strong> Eliminar código no utilizado del bundle final</li>
+                    </ul>
+                    
+                    <h3>Herramientas de Medición</h3>
+                    <p>Para optimizar efectivamente, necesitamos medir:</p>
+                    <ul>
+                        <li><strong>Lighthouse:</strong> Auditoría completa de rendimiento y mejores prácticas</li>
+                        <li><strong>WebPageTest:</strong> Análisis detallado de waterfalls y métricas</li>
+                        <li><strong>Chrome DevTools:</strong> Profiling en tiempo real y debugging</li>
+                        <li><strong>Real User Monitoring (RUM):</strong> Datos de rendimiento de usuarios reales</li>
+                    </ul>
+                `
+            },
+            {
+                id: 2,
+                title: "Tendencias Frontend",
+                subtitle: "React 19, Vue 4 y el Futuro de JavaScript",
+                description: "Explora las últimas innovaciones en el ecosistema frontend: Server Components, Concurrent Features, y las nuevas APIs que están cambiando el desarrollo web.",
+                image: "assets/imagenes/post-2.png",
+                category: "Trends",
+                readTime: "10 min",
+                tags: ["React", "Vue", "JavaScript", "Server Components", "Web APIs"],
+                content: `
+                    <h1>Tendencias Frontend: React 19, Vue 4 y el Futuro de JavaScript</h1>
+                    <img src="assets/imagenes/post-2.png" alt="Tendencias Frontend" style="width: 100%; margin: 20px 0;">
+                    
+                    <p>El ecosistema frontend evoluciona constantemente, y promete ser  revolucionario con importantes actualizaciones en frameworks principales y nuevas tecnologías emergentes.</p>
+                    
+                    <h3>React 19: Server Components y Concurrent Features</h3>
+                    <p>React 19 introduce cambios fundamentales:</p>
+                    <ul>
+                        <li><strong>Server Components Estables:</strong> Renderizado en servidor sin JavaScript del lado del cliente</li>
+                        <li><strong>Actions y Formularios:</strong> Manejo nativo de formularios y mutaciones</li>
+                        <li><strong>use() Hook:</strong> Nueva forma de consumir Promises y Context</li>
+                        <li><strong>Concurrent Features:</strong> Suspense mejorado y transiciones más fluidas</li>
+                        <li><strong>Compilador React:</strong> Optimizaciones automáticas sin memo/useMemo/useCallback</li>
+                    </ul>
+                    
+                    <h3>Vue 4: Vapor Mode y Performance</h3>
+                    <p>Vue 4 se enfoca en rendimiento y developer experience:</p>
+                    <ul>
+                        <li><strong>Vapor Mode:</strong> Compilación sin Virtual DOM para mejor rendimiento</li>
+                        <li><strong>Improved TypeScript:</strong> Mejor integración y inference</li>
+                        <li><strong>Composition API Evolution:</strong> Nuevas utilidades y patrones</li>
+                        <li><strong>SSR Mejorado:</strong> Hidratación más eficiente</li>
+                    </ul>
+                    
+                    <h3>Tecnologías Emergentes</h3>
+                    <p>Las tendencias que están moldeando el futuro:</p>
+                    <ul>
+                        <li><strong>Astro 4:</strong> Islands Architecture y partial hydration</li>
+                        <li><strong>SvelteKit:</strong> Full-stack framework con excelente DX</li>
+                        <li><strong>Solid.js:</strong> Reactividad fine-grained sin Virtual DOM</li>
+                        <li><strong>Qwik:</strong> Resumability y lazy loading extremo</li>
+                        <li><strong>Fresh (Deno):</strong> Islands con Deno runtime</li>
+                    </ul>
+                    
+                    <h3>Nuevas Web APIs</h3>
+                    <ul>
+                        <li><strong>View Transitions API:</strong> Transiciones nativas entre páginas</li>
+                        <li><strong>Container Queries:</strong> Responsive design basado en contenedores</li>
+                        <li><strong>Cascade Layers:</strong> Control granular de especificidad CSS</li>
+                        <li><strong>WebGPU:</strong> Procesamiento gráfico avanzado en el navegador</li>
+                    </ul>
+                `
+            },
+            {
+                id: 3,
+                title: "Clean Code Frontend",
+                subtitle: "Arquitectura Escalable y Mejores Prácticas",
+                description: "Aprende a escribir código frontend mantenible con patrones de diseño, arquitecturas escalables y principios SOLID aplicados a JavaScript y CSS.",
+                image: "assets/imagenes/post-3.png",
+                category: "Best Practices",
+                readTime: "12 min",
+                tags: ["Clean Code", "Architecture", "SOLID", "Design Patterns", "Maintainability"],
+                content: `
+                    <h1>Clean Code Frontend: Arquitectura Escalable y Mejores Prácticas</h1>
+                    <img src="assets/imagenes/post-3.png" alt="Clean Code Frontend" style="width: 100%; margin: 20px 0;">
+                    
+                    <p>Escribir código limpio en frontend va más allá de la funcionalidad; se trata de crear sistemas mantenibles, testeable y escalables que puedan evolucionar con el tiempo.</p>
+                    
+                    <h3>Principios SOLID en Frontend</h3>
+                    <p>Adaptando los principios SOLID al desarrollo frontend:</p>
+                    <ul>
+                        <li><strong>Single Responsibility:</strong> Componentes con una sola responsabilidad clara</li>
+                        <li><strong>Open/Closed:</strong> Componentes abiertos para extensión, cerrados para modificación</li>
+                        <li><strong>Liskov Substitution:</strong> Props interfaces que permitan polimorfismo</li>
+                        <li><strong>Interface Segregation:</strong> Props específicas en lugar de objetos grandes</li>
+                        <li><strong>Dependency Inversion:</strong> Inyección de dependencias y abstracciones</li>
+                    </ul>
+                    
+                    <h3>Patrones de Diseño en React/Vue</h3>
+                    <ul>
+                        <li><strong>Container/Presentational:</strong> Separación de lógica y presentación</li>
+                        <li><strong>Render Props:</strong> Compartir lógica entre componentes</li>
+                        <li><strong>Higher-Order Components:</strong> Composición y reutilización</li>
+                        <li><strong>Custom Hooks:</strong> Lógica reutilizable en React</li>
+                        <li><strong>Compound Components:</strong> APIs flexibles y composables</li>
+                        <li><strong>Observer Pattern:</strong> Estado global reactivo</li>
+                    </ul>
+                    
+                    <h3>Testing Strategy</h3>
+                    <ul>
+                        <li><strong>Unit Tests:</strong> Jest + Testing Library para componentes</li>
+                        <li><strong>Integration Tests:</strong> Testing de flujos completos</li>
+                        <li><strong>E2E Tests:</strong> Cypress/Playwright para testing real</li>
+                        <li><strong>Visual Regression:</strong> Storybook + Chromatic</li>
+                    </ul>
+                `
+            },
+            {
+                id: 4,
+                title: "Herramientas Frontend",
+                subtitle: "El Stack Completo del Desarrollador Moderno",
+                description: "Guía completa de las herramientas esenciales: desde bundlers y dev tools hasta plataformas de deployment y monitoreo en producción.",
+                image: "assets/imagenes/post-1.png",
+                category: "Tools",
+                readTime: "15 min",
+                tags: ["Tools", "Bundlers", "DevTools", "Deployment", "Monitoring"],
+                content: `
+                    <h1>Herramientas Frontend: El Stack Completo del Desarrollador Moderno</h1>
+                    <img src="assets/imagenes/post-1.png" alt="Herramientas Frontend" style="width: 100%; margin: 20px 0;">
+                    
+                    <p>El ecosistema de herramientas frontend ha madurado significativamente. Elegir las herramientas correctas puede marcar la diferencia entre un desarrollo fluido y uno problemático.</p>
+                    
+                    <h3>Build Tools y Bundlers</h3>
+                    <ul>
+                        <li><strong>Vite:</strong> Build tool ultrarrápido con HMR instantáneo</li>
+                        <li><strong>Webpack 5:</strong> Module Federation y optimizaciones avanzadas</li>
+                        <li><strong>esbuild:</strong> Bundler extremadamente rápido escrito en Go</li>
+                        <li><strong>Rollup:</strong> Ideal para librerías con tree-shaking superior</li>
+                        <li><strong>Turbopack:</strong> El sucesor de Webpack por Vercel</li>
+                    </ul>
+                    
+                    <h3>Development Environment</h3>
+                    <ul>
+                        <li><strong>VS Code:</strong> Editor con extensiones específicas para frontend</li>
+                        <li><strong>Chrome DevTools:</strong> Debugging y profiling avanzado</li>
+                        <li><strong>React DevTools:</strong> Inspección de componentes y estado</li>
+                        <li><strong>Vue DevTools:</strong> Debugging específico para Vue</li>
+                        <li><strong>Storybook:</strong> Desarrollo y documentación de componentes</li>
+                    </ul>
+                    
+                    <h3>Testing Ecosystem</h3>
+                    <ul>
+                        <li><strong>Vitest:</strong> Framework de testing ultrarrápido</li>
+                        <li><strong>Jest:</strong> Framework establecido con amplio ecosistema</li>
+                        <li><strong>Testing Library:</strong> Testing centrado en el usuario</li>
+                        <li><strong>Playwright:</strong> E2E testing multiplataforma</li>
+                        <li><strong>Cypress:</strong> E2E testing con excelente DX</li>
+                    </ul>
+                `
+            },
+            {
+                id: 5,
+                title: "Diseño Responsivo Avanzado",
+                subtitle: "Mobile First y Progressive Enhancement",
+                description: "Más allá de media queries: Container Queries, Fluid Typography, Intrinsic Web Design y técnicas avanzadas para crear experiencias verdaderamente adaptables.",
+                image: "assets/imagenes/post-2.png",
+                category: "Responsive Design",
+                readTime: "11 min",
+                tags: ["Responsive", "Mobile First", "Container Queries", "Fluid Typography", "Progressive Enhancement"],
+                content: `
+                    <h1>Diseño Responsivo Avanzado: Mobile First y Progressive Enhancement</h1>
+                    <img src="assets/imagenes/post-2.png" alt="Diseño Responsivo" style="width: 100%; margin: 20px 0;">
+                    
+                    <p>El diseño responsivo ha evolucionado más allá de simples breakpoints. Hoy hablamos de diseño intrínseco, adaptable y centrado en el contenido.</p>
+                    
+                    <h3>Container Queries: El Futuro del Responsive</h3>
+                    <p>Container Queries permiten que los componentes respondan a su contenedor, no a la ventana.</p>
+                    
+                    <h3>Fluid Typography y Spacing</h3>
+                    <p>Tipografía que escala suavemente entre breakpoints:</p>
+                    <ul>
+                        <li><strong>clamp():</strong> Valores fluidos con límites</li>
+                        <li><strong>vw/vh units:</strong> Escalado basado en viewport</li>
+                        <li><strong>CSS calc():</strong> Cálculos dinámicos</li>
+                        <li><strong>Custom Properties:</strong> Variables CSS para consistencia</li>
+                    </ul>
+                    
+                    <h3>Progressive Enhancement Strategy</h3>
+                    <ul>
+                        <li><strong>Core Functionality:</strong> Funciona sin JavaScript</li>
+                        <li><strong>Enhanced Experience:</strong> JavaScript mejora la experiencia</li>
+                        <li><strong>Feature Detection:</strong> @supports para CSS, feature detection para JS</li>
+                        <li><strong>Graceful Degradation:</strong> Fallbacks para navegadores antiguos</li>
+                    </ul>
+                `
+            },
+            {
+                id: 6,
+                title: "Desarrollo Web Sostenible",
+                subtitle: "Green Coding y Optimización Energética",
+                description: "Aprende a crear aplicaciones web eficientes energéticamente, reducir la huella de carbono digital y aplicar principios de desarrollo sostenible.",
+                image: "assets/imagenes/post-3.png",
+                category: "Sustainability",
+                readTime: "9 min",
+                tags: ["Green Coding", "Sustainability", "Performance", "Energy Efficiency", "Carbon Footprint"],
+                content: `
+                    <h1>Desarrollo Web Sostenible: Green Coding y Optimización Energética</h1>
+                    <img src="assets/imagenes/post-3.png" alt="Desarrollo Sostenible" style="width: 100%; margin: 20px 0;">
+                    
+                    <p>Internet consume aproximadamente 4% de las emisiones globales de CO2. Como desarrolladores, tenemos la responsabilidad de crear web más eficiente energéticamente.</p>
+                    
+                    <h3>Principios del Green Coding</h3>
+                    <ul>
+                        <li><strong>Menos es Más:</strong> Código más eficiente consume menos energía</li>
+                        <li><strong>Optimización de Recursos:</strong> Cada byte cuenta</li>
+                        <li><strong>Caching Inteligente:</strong> Reducir requests innecesarios</li>
+                        <li><strong>Lazy Loading:</strong> Cargar solo lo necesario</li>
+                        <li><strong>Efficient Algorithms:</strong> Algoritmos con menor complejidad</li>
+                    </ul>
+                    
+                    <h3>Técnicas de Optimización Energética</h3>
+                    <ul>
+                        <li><strong>Bundle Size Reduction:</strong> Tree shaking, code splitting</li>
+                        <li><strong>Image Optimization:</strong> WebP, AVIF, lazy loading</li>
+                        <li><strong>Font Optimization:</strong> Variable fonts, font-display: swap</li>
+                        <li><strong>CSS Optimization:</strong> CSS crítico, unused CSS removal</li>
+                        <li><strong>JavaScript Optimization:</strong> ES6+ features, async/await</li>
+                    </ul>
+                    
+                    <h3>Green Hosting y CDN</h3>
+                    <ul>
+                        <li><strong>Renewable Energy Hosting:</strong> Proveedores con energía verde</li>
+                        <li><strong>Edge Computing:</strong> CDN para reducir latencia y energía</li>
+                        <li><strong>Serverless Functions:</strong> Pago por uso, menos waste</li>
+                        <li><strong>Static Site Generation:</strong> Menos procesamiento del servidor</li>
+                    </ul>
+                `
+            }
+        ];
+
+        // Función para generar las cards usando tus clases CSS existentes
+        function generatePostCards() {
+            const container = document.getElementById('posts-container');
+            container.innerHTML = '';
+
+            articles.forEach(article => {
+                const cardHTML = `
+                    <article class="post-container" data-id="${article.id}">
+                        <img src="${article.image}" alt="${article.title}">
+                        <div class="post-meta">
+                            <span class="post-category">${article.category}</span>
+                            <span class="post-read-time">${article.readTime}</span>
+                        </div>
+                        <p><strong>${article.title}</strong><br>${article.subtitle}</p>
+                        <div class="post-description">
+                            <small>${article.description}</small>
+                        </div>
+                        <div class="post-tags">
+                            ${article.tags.slice(0, 3).map(tag => `<span class="tag">#${tag}</span>`).join(' ')}
+                        </div>
+                        <a class="blogs-button" onclick="openArticle(${article.id})">Leer más</a>
+                    </article>
+                `;
+                container.innerHTML += cardHTML;
+            });
+        }
+
+        // Función para generar cards filtradas
+        function generateFilteredCards(filteredArticles) {
+            const container = document.getElementById('posts-container');
+            container.innerHTML = '';
+
+            if (filteredArticles.length === 0) {
+                container.innerHTML = '<div class="no-results"><p>No se encontraron artículos que coincidan con tu búsqueda.</p></div>';
+                return;
+            }
+
+            filteredArticles.forEach(article => {
+                const cardHTML = `
+                    <article class="post-container" data-id="${article.id}">
+                        <img src="${article.image}" alt="${article.title}">
+                        <div class="post-meta">
+                            <span class="post-category">${article.category}</span>
+                            <span class="post-read-time">${article.readTime}</span>
+                        </div>
+                        <p><strong>${article.title}</strong><br>${article.subtitle}</p>
+                        <div class="post-description">
+                            <small>${article.description}</small>
+                        </div>
+                        <div class="post-tags">
+                            ${article.tags.slice(0, 3).map(tag => `<span class="tag">#${tag}</span>`).join(' ')}
+                        </div>
+                        <a class="blogs-button" onclick="openArticle(${article.id})">Leer más</a>
+                    </article>
+                `;
+                container.innerHTML += cardHTML;
+            });
+        }
+
+        // Función para abrir el modal con el artículo completo
+        function openArticle(id) {
+            const article = articles.find(a => a.id === id);
+            if (article) {
+                document.getElementById('modal-body').innerHTML = article.content;
+                document.getElementById('article-modal').style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        // Función para cerrar el modal
+        function closeModal() {
+            document.getElementById('article-modal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Search functionality
+        function searchArticles(query) {
+            const filteredArticles = articles.filter(article => 
+                article.title.toLowerCase().includes(query.toLowerCase()) ||
+                article.description.toLowerCase().includes(query.toLowerCase()) ||
+                article.tags.some(tag => tag.toLowerCase().includes(query.toLowerCase()))
+            );
+            generateFilteredCards(filteredArticles);
+        }
+
+        // Filter by category
+        function filterByCategory(category) {
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Clear search
+            document.getElementById('search-input').value = '';
+            
+            if (category === 'all') {
+                generatePostCards();
+            } else {
+                const filteredArticles = articles.filter(article => 
+                    article.category.toLowerCase() === category.toLowerCase()
+                );
+                generateFilteredCards(filteredArticles);
+            }
+        }
+
+        // Event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            generatePostCards();
+            
+            // Search functionality con debounce
+            const searchInput = document.getElementById('search-input');
+            let searchTimeout;
+            
+            searchInput.addEventListener('input', function() {
+                clearTimeout(searchTimeout);
+                searchTimeout = setTimeout(() => {
+                    const query = this.value.trim();
+                    if (query) {
+                        searchArticles(query);
+                    } else {
+                        generatePostCards();
+                    }
+                }, 300);
+            });
+        });
+        
+        // Modal event listeners
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('close-modal')) {
+                closeModal();
+            }
+            if (e.target.id === 'article-modal') {
+                closeModal();
+            }
+        });
+
+        // Escape key to close modal
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        // Exponer funciones globalmente
+        window.openArticle = openArticle;
+        window.filterByCategory = filterByCategory;
+    </script>
+
+    <!-- Estilos adicionales solo para las nuevas funcionalidades -->
+    <style>
+        /* Estilos que complementan tu CSS existente */
+        .search-filter-container {
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .search-input {
+            width: 100%;
+            max-width: 400px;
+            padding: 10px 15px;
+            border: 1px solid var(--color-primary);
+            border-radius: 5px;
+            font-size: 14px;
+            font-family: 'Roboto mono', monospace;
+            margin-bottom: 20px;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--color-secundary);
+        }
+
+        .filter-container {
+            margin: 20px 0;
+        }
+
+        .filter-btn {
+            background: #f8f9fa;
+            border: 1px solid var(--color-primary);
+            padding: 8px 15px;
+            margin: 3px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-family: 'Roboto mono', monospace;
+            font-size: 11px;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--color-primary);
+            color: white;
+        }
+
+        /* ESTILOS PARA CARDS SIMÉTRICAS */
+        
+        /* Contenedor de las cards - Grid layout para mantener simetría */
+        .posts-container, .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            padding: 20px 0;
+            align-items: stretch; /* Hace que todas las cards tengan la misma altura */
+        }
+
+        /* Estilos base para las cards */
+        .post-item, .card {
+            display: flex;
+            flex-direction: column;
+            height: 100%; /* Ocupa toda la altura disponible del grid */
+            min-height: 350px; /* Altura mínima fija */
+            background: white;
+            border: 1px solid #e6e9ed;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .post-item:hover, .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        /* Título de la card - altura fija */
+        .post-item h3, .card h3 {
+            margin: 0 0 15px 0;
+            font-size: 16px;
+            line-height: 1.4;
+            height: 44px; /* Altura fija para 2 líneas */
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            color: var(--color-secundary);
+            font-weight: bold;
+        }
+
+        /* Contenedor de metadatos - altura fija */
+        .post-meta {
+            text-align: center;
+            margin: 10px 0 15px 0;
+            height: 25px; /* Altura fija */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .post-category {
+            background: var(--color-primary);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+
+        .post-read-time {
+            color: #666;
+            font-size: 11px;
+            margin-left: 10px;
+            white-space: nowrap;
+        }
+
+        /* Descripción de la card - altura flexible pero controlada */
+        .post-description {
+            margin: 15px 0;
+            font-size: 12px;
+            color: #666;
+            text-align: left;
+            line-height: 1.5;
+            flex-grow: 1; /* Ocupa el espacio disponible */
+            height: 72px; /* Altura fija para 4 líneas aprox */
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+        }
+
+        /* Contenedor de tags - altura fija */
+        .post-tags {
+            margin: 15px 0 0 0;
+            text-align: center;
+            min-height: 30px; /* Altura mínima para tags */
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 4px;
+        }
+
+        .tag {
+            background: #e6e9ed;
+            color: var(--color-secundary);
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 9px;
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        /* Botón de acción - posición fija en la parte inferior */
+        .post-action, .card-action {
+            margin-top: auto; /* Se empuja hacia abajo */
+            padding-top: 15px;
+            text-align: center;
+        }
+
+        .read-more-btn, .action-btn {
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-family: 'Roboto mono', monospace;
+            font-size: 11px;
+            transition: all 0.3s ease;
+            width: 100%;
+            max-width: 150px;
+        }
+
+        .read-more-btn:hover, .action-btn:hover {
+            background: var(--color-secundary);
+            transform: translateY(-2px);
+        }
+
+        .no-results {
+            grid-column: 1 / -1; /* Ocupa todo el ancho del grid */
+            text-align: center;
+            padding: 40px 20px;
+            color: #666;
+            font-style: italic;
+        }
+
+        /* Modal Styles - adaptado a tu diseño */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(1, 19, 63, 0.8);
+            justify-content: center;
+            align-items: flex-start;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            margin: 20px auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            font-family: 'Roboto mono', monospace;
+        }
+
+        .close-modal {
+            color: #aaa;
+            float: right;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            position: absolute;
+            right: 15px;
+            top: 15px;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #f8f9fa;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            color: var(--color-secundary);
+            background: var(--color-primary);
+        }
+
+        #modal-body {
+            line-height: 1.6;
+            color: var(--color-secundary);
+        }
+
+        #modal-body h1 {
+            color: var(--color-secundary);
+            margin-bottom: 20px;
+            font-size: 28px;
+            text-align: center;
+        }
+
+        #modal-body h3 {
+            color: var(--color-secundary);
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 18px;
+            border-bottom: 2px solid var(--color-primary);
+            padding-bottom: 5px;
+        }
+
+        #modal-body ul, #modal-body ol {
+            margin: 15px 0;
+            padding-left: 25px;
+        }
+
+        #modal-body li {
+            margin-bottom: 8px;
+            color: var(--color-secundary);
+        }
+
+        #modal-body strong {
+            color: var(--color-secundary);
+        }
+
+        #modal-body img {
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Mejoras para dispositivos móviles */
+        @media (max-width: 900px) {
+            .filter-btn {
+                padding: 6px 10px;
+                font-size: 10px;
+                margin: 2px;
+            }
+            
+            .search-input {
+                max-width: 90%;
+            }
+
+            .posts-container, .cards-container {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 15px;
+            }
+
+            .post-item, .card {
+                min-height: 320px;
+                padding: 15px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .modal {
+                padding: 10px;
+            }
+            
+            .modal-content {
+                padding: 20px;
+                margin: 10px auto;
+            }
+            
+            #modal-body h1 {
+                font-size: 22px;
+            }
+            
+            #modal-body h3 {
+                font-size: 16px;
+            }
+            
+            .filter-container {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 5px;
+            }
+            
+            .filter-btn {
+                flex: 0 1 auto;
+                min-width: fit-content;
+            }
+
+            .posts-container, .cards-container {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .post-item, .card {
+                min-height: 300px;
+            }
+        }
+
+        /* Asegurar que las imágenes dentro de las cards mantengan proporciones */
+        .post-item img, .card img {
+            width: 100%;
+            height: 150px; /* Altura fija para todas las imágenes */
+            object-fit: cover;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+    </style>
+</body>
+</html>
